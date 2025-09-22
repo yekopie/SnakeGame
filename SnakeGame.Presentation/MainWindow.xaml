@@ -1,0 +1,126 @@
+﻿<Window x:Class="SnakeGame.Presentation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SnakeGame.Presentation"
+        mc:Ignorable="d"
+        Title="Snake Game" Height="540" Width="520"
+        KeyDown="Window_KeyDown"
+        Focusable="True"
+        Icon="/Assets/FormIcon.ico"
+        >
+
+    <Grid x:Name="MainGrid" Panel.ZIndex="0">
+        
+        <!-- Gradient Arka Plan -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FF1E1E2C" Offset="0"/>
+                <GradientStop Color="#FF3E3E5C" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- Menü İçeriği -->
+        <StackPanel x:Name="MenuGrid" VerticalAlignment="Center" HorizontalAlignment="Center" Width="200">
+            <!-- Başlık -->
+            <TextBlock x:Name="TextBoard" Text="Snake Game" FontSize="34" FontWeight="Bold" Foreground="White" 
+                   HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+            <!-- Start Butonu -->
+            <Button x:Name="StartButton" Content="Start" Height="50" FontSize="18" FontWeight="Bold" Foreground="White"
+                Background="#FF4CAF50" BorderThickness="0" Margin="0,0,0,15" Click="Start_Click"/>
+
+            <!-- Ayarlar Butonu -->
+            <Button Content="Settings" Height="50" FontSize="18" FontWeight="Bold" Foreground="White"
+                Background="#FF2196F3" BorderThickness="0" Click="Settings_Click"/>
+        </StackPanel>
+        <StackPanel x:Name="GameSettings" Margin="20" VerticalAlignment="Center" Visibility="Collapsed" Panel.ZIndex="2" HorizontalAlignment="Center" Width="300" >
+
+            <!-- Başlık -->
+            <TextBlock Text="Game Settings" 
+                   FontSize="24" FontWeight="Bold" 
+                   Foreground="White" 
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <!-- Yılan Hızı -->
+            <TextBlock Text="Snake Speed:" Foreground="White"/>
+            <Slider x:Name="SpeedSlider"
+                Minimum="50"
+                Maximum="150"
+                Value="100"
+                TickFrequency="10"
+                IsSnapToTickEnabled="True"
+                Margin="0,0,0,10"
+                Height="30"
+                Background="#FF3E3E5C"
+                Foreground="#FF4CAF50"
+                TickPlacement="BottomRight"
+                HorizontalAlignment="Stretch"/>
+
+            <!-- Grid Boyutu -->
+            <TextBlock Text="Game Board Size:" Foreground="White"/>
+            <ComboBox x:Name="GridSizeCombo" SelectedIndex="1" Margin="0,0,0,10">
+                <ComboBoxItem Content="20x20" />
+                <ComboBoxItem Content="25x25"/>
+                <ComboBoxItem Content="30x30"/>
+            </ComboBox>
+
+            <!-- Yılan Rengi -->
+            <!-- Yılan Baş Rengi -->
+            <TextBlock Text="Snake Head Color:" Foreground="White" Margin="0,10,0,2"/>
+            <ComboBox x:Name="HeadColorCombo" SelectedIndex="3" Margin="0,0,0,10">
+                <ComboBoxItem Tag="Red" Background="Red" Foreground="White" Content="Kırmızı"/>
+                <ComboBoxItem Tag="Orange" Background="Orange" Foreground="Black" Content="Turuncu"/>
+                <ComboBoxItem Tag="Yellow" Background="Yellow" Foreground="Black" Content="Sarı"/>
+                <ComboBoxItem Tag="Aqua" Background="Aqua" Foreground="Black" Content="Sarı"/>
+                <ComboBoxItem Tag="White" Background="White" Foreground="White" Content="Beyaz"/>
+                <ComboBoxItem Tag="Pink" Background="Pink" Foreground="Black" Content="Pembe"/>
+            </ComboBox>
+
+            <!-- Yılan Gövde Rengi -->
+            <TextBlock Text="Snake Body Color:" Foreground="White" Margin="0,10,0,2"/>
+            <ComboBox x:Name="BodyColorCombo" SelectedIndex="3" Margin="0,0,0,10">
+                <ComboBoxItem Tag="Green" Background="Green" Foreground="White" Content="Yeşil"/>
+                <ComboBoxItem Tag="Blue" Background="Blue" Foreground="White" Content="Mavi"/>
+                <ComboBoxItem Tag="Purple" Background="Purple" Foreground="White" Content="Mor"/>
+                <ComboBoxItem Tag="White" Background="White" Foreground="White" Content="Beyaz"/>
+                <ComboBoxItem Tag="Brown" Background="Brown" Foreground="White" Content="Kahverengi"/>
+            </ComboBox>
+
+            <!-- Ses Efektleri -->
+            <CheckBox x:Name="SoundCheck" Content="Sound effects on" IsChecked="True" 
+                  Foreground="White" Margin="0,0,0,20"/>
+
+            <!-- Butonlar yan yana -->
+            <Grid Margin="0,20,0,0" Width="Auto">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Sol buton -->
+                <Button Grid.Column="0" Content="Return Menu" Width="100" Height="40"
+                Background="Khaki" Foreground="White" FontWeight="Bold"
+                HorizontalAlignment="Left"
+                Click="BackToMenu_Click"/>
+
+                <!-- Sağ buton -->
+                <Button Grid.Column="1" Content="Save" Width="100" Height="40"
+                Background="#FF4CAF50" Foreground="White" FontWeight="Bold"
+                HorizontalAlignment="Right"
+                Click="SaveSettings_Click"/>
+            </Grid>
+        </StackPanel>
+        <!-- Oyun Canvas -->
+        <Canvas x:Name="GameBoard" Background="Black" Visibility="Collapsed"/>
+        <TextBlock x:Name="PauseText"
+           Text="PAUSED"
+           FontSize="48"
+           FontWeight="Bold"
+           Foreground="White"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Center"
+           Visibility="Collapsed"/>
+    </Grid>
+</Window>
