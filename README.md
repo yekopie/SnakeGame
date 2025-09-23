@@ -19,21 +19,21 @@ A modern, customizable Snake Game built with WPF and .NET 8. Designed for clarit
 ### 🏠 Main Menu  
 Minimalist and clean interface with quick access to gameplay and settings.
 
-![Main Menu](attachments/YekopieSnake_Menu.png.png)
+![Main Menu](attachments/YekopieSnake_Menu.png)
 
 ---
 
 ### ⚙️ Game Settings  
 Fully customizable gameplay parameters for speed, board size, colors, and audio.
 
-![Game Settings](attachments/YekopieSnake_Menu-Settings.png.png)
+![Game Settings](attachments/YekopieSnake_Menu-Settings.png)
 
 ---
 
 ### ⏸️ Paused Screen  
 Clear visual feedback during gameplay interruptions.
 
-![Paused Screen](attachments/YekopieSnake_Running.png.png)
+![Paused Screen](attachments/YekopieSnake_Running.png)
 
 ---
 
