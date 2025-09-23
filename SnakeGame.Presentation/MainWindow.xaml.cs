@@ -12,10 +12,10 @@ namespace SnakeGame.Presentation
         private GameEngine _engine;
         private WpfRenderer _renderer;
         private GameSettings _gameSettings = SettingsManager.Settings;
-        private bool _isPaused = true;
+        private GameState _gameState = GameState.Menu;
         private DateTime _lastUpdateTime = DateTime.Now;
         private TimeSpan _snakeSpeed;
-
+        private bool _isStarted = false;
         public MainWindow()
         {
             InitializeComponent();
@@ -26,9 +26,8 @@ namespace SnakeGame.Presentation
                 this.Focus();
                 Keyboard.Focus(this);
             };
-            if (_isPaused)
+            if (_gameState == GameState.Menu)
                 AudioManager.PlayMenuMusic();
-
             var board = new Board(_gameSettings.GridSize.width, _gameSettings.GridSize.height, GameConstants.CellSize);
             _engine = new GameEngine(board);
             _renderer = new WpfRenderer(GameBoard, board.Width, board.Height, board.CellSize);
@@ -39,7 +38,7 @@ namespace SnakeGame.Presentation
                 return;
 
             _lastUpdateTime = DateTime.Now;
-            _isPaused = false;
+            _gameState = GameState.Running;
             _engine.Restart();
             _renderer.Restart();
 
@@ -52,11 +51,12 @@ namespace SnakeGame.Presentation
                 MenuGrid.Visibility = Visibility.Visible;
                 TextBoard.Text = "Game Over";
                 StartButton.Content = "Restart";
+                _gameState = GameState.GameOver;
                 CompositionTarget.Rendering -= GameLoop!;
                 return;
             }
 
-            if (!_isPaused)
+            if (_gameState == GameState.Running)
             {
                 // Yılan hareketi sadece belirli hızda
                 var now = DateTime.Now;
@@ -79,10 +79,9 @@ namespace SnakeGame.Presentation
             MenuGrid.Visibility = Visibility.Collapsed;
             GameBoard.Visibility = Visibility.Visible;
 
-            // Oyunu başlat
-            _isPaused = false;
             _lastUpdateTime = DateTime.Now;
-
+            _gameState = GameState.Running;
+            _isStarted = true;
             CompositionTarget.Rendering += GameLoop!;
         }
         private void Settings_Click(object sender, RoutedEventArgs e)
@@ -100,15 +99,28 @@ namespace SnakeGame.Presentation
             var selectedSnakeBodyColor = ColorBrushConverter.ColorConverter(
                 (BodyColorCombo.SelectedItem as ComboBoxItem)?.Tag.ToString()
                 ?? "white");
-            var snakeSpeed = (int)SpeedSlider.Value;
-            var soundOn = SoundCheck.IsChecked ?? false;
-            var noWalls = NoWalls.IsChecked ?? false;
-            _gameSettings.EnableSoundEffects = soundOn;
+            _gameSettings.EnableMusic = MusicCheck.IsChecked ?? true;
+            _gameSettings.EnableSoundEffects = SoundCheck.IsChecked ?? false;
             _gameSettings.GridSize = (gridSize[0], gridSize[1]);
             _gameSettings.SnakeBodyColor = selectedSnakeBodyColor ?? default!;
             _gameSettings.SnakeHeadColor = selectedSnakeHeadColor ?? default!;
-            _gameSettings.SnakeSpeed = 200 - snakeSpeed;
-            _gameSettings.NoWalls = noWalls;
+            _gameSettings.SnakeSpeed = 200 - (int)SpeedSlider.Value;
+            _gameSettings.NoWalls = NoWalls.IsChecked ?? false;
+            this.Width = _gameSettings.GridSize.width * GameConstants.CellSize + 20;
+            this.Height = _gameSettings.GridSize.height * GameConstants.CellSize + 40;
+            _engine.ResizeBoard(_gameSettings.GridSize.width,
+                _gameSettings.GridSize.height,
+                GameConstants.CellSize);
+
+            if (_gameSettings.EnableMusic)
+            {
+                AudioManager.PlayMenuMusic();
+            }
+            else
+            {
+                AudioManager.StopMenuMusic();
+            }
+
             _snakeSpeed = TimeSpan.FromMilliseconds(_gameSettings.SnakeSpeed);
             SettingsManager.SaveSettings(_gameSettings);
             _renderer.UpdateGrid();
@@ -124,30 +136,30 @@ namespace SnakeGame.Presentation
         {
             if (e.Key == Key.Escape && GameBoard.Visibility == Visibility.Visible)
             {
+                _gameState = GameState.Menu;
                 PauseText.Visibility = Visibility.Collapsed;
                 GameBoard.Visibility = Visibility.Collapsed;
                 MenuGrid.Visibility = Visibility.Visible;
-
+                if (_gameState == GameState.Menu && _isStarted)
+                    StartButton.Content = "Continue";
                 CompositionTarget.Rendering -= GameLoop!;
-                _isPaused = true;
                 return;
             }
             if (e.Key == Key.Space)
             {
-                _isPaused = !_isPaused;
-
-                if (_isPaused)
+                if (_gameState == GameState.Running)
                 {
+                    _gameState = GameState.Paused;
                     CompositionTarget.Rendering -= GameLoop!;
-                    PauseText.Visibility = Visibility.Visible; // PAUSED yazısı göster
+                    PauseText.Visibility = Visibility.Visible;
                 }
-                else
+                else if (_gameState == GameState.Paused)
                 {
+                    _gameState = GameState.Running;
                     CompositionTarget.Rendering += GameLoop!;
-                    PauseText.Visibility = Visibility.Collapsed; // kaldır
-                    _lastUpdateTime = DateTime.Now; // zaman damgasını resetle
+                    PauseText.Visibility = Visibility.Collapsed;
+                    _lastUpdateTime = DateTime.Now;
                 }
-
                 return;
             }
 

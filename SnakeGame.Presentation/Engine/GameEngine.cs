@@ -69,7 +69,10 @@ public class GameEngine
             Snake.RemoveTail();
         }
     }
-
+    public void ResizeBoard(int width, int height, int? cellSize)
+    {
+        _board.Resize(width, height, cellSize);
+    }
     public void Restart()
     {
         _currentDirection = Direction.Right;

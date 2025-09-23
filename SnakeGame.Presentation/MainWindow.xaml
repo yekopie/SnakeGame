@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:SnakeGame.Presentation"
         mc:Ignorable="d"
         Title="Snake Game" Height="540" Width="520"
+        ResizeMode="NoResize"
         KeyDown="Window_KeyDown"
         Focusable="True"
         Icon="/Assets/FormIcon.ico"
@@ -35,17 +36,18 @@
             <Button Content="Settings" Height="50" FontSize="18" FontWeight="Bold" Foreground="White"
                 Background="#FF2196F3" BorderThickness="0" Click="Settings_Click"/>
         </StackPanel>
-        <StackPanel x:Name="GameSettings" Margin="20" VerticalAlignment="Center" Visibility="Collapsed" Panel.ZIndex="2" HorizontalAlignment="Center" Width="300" >
+        <ScrollViewer x:Name="GameSettings" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="20" VerticalAlignment="Center" Panel.ZIndex="2" HorizontalAlignment="Center" Width="300" >
 
-            <!-- Başlık -->
-            <TextBlock Text="Game Settings" 
+                <!-- Başlık -->
+                <TextBlock Text="Game Settings" 
                    FontSize="24" FontWeight="Bold" 
                    Foreground="White" 
                    HorizontalAlignment="Center" Margin="0,0,0,20"/>
 
-            <!-- Yılan Hızı -->
-            <TextBlock Text="Snake Speed:" Foreground="White"/>
-            <Slider x:Name="SpeedSlider"
+                <!-- Yılan Hızı -->
+                <TextBlock Text="Snake Speed:" Foreground="White"/>
+                <Slider x:Name="SpeedSlider"
                 Minimum="50"
                 Maximum="150"
                 Value="100"
@@ -58,62 +60,65 @@
                 TickPlacement="BottomRight"
                 HorizontalAlignment="Stretch"/>
 
-            <!-- Grid Boyutu -->
-            <TextBlock Text="Game Board Size:" Foreground="White"/>
-            <ComboBox x:Name="GridSizeCombo" SelectedIndex="1" Margin="0,0,0,10">
-                <ComboBoxItem Content="20x20" />
-                <ComboBoxItem Content="25x25"/>
-                <ComboBoxItem Content="30x30"/>
-            </ComboBox>
+                <!-- Grid Boyutu -->
+                <TextBlock Text="Game Board Size:" Foreground="White"/>
+                <ComboBox x:Name="GridSizeCombo" SelectedIndex="1" Margin="0,0,0,10">
+                    <ComboBoxItem Content="20x20" />
+                    <ComboBoxItem Content="25x25"/>
+                    <ComboBoxItem Content="30x30"/>
+                </ComboBox>
 
-            <!-- Yılan Rengi -->
-            <!-- Yılan Baş Rengi -->
-            <TextBlock Text="Snake Head Color:" Foreground="White" Margin="0,10,0,2"/>
-            <ComboBox x:Name="HeadColorCombo" SelectedIndex="3" Margin="0,0,0,10">
-                <ComboBoxItem Tag="Red" Background="Red" Foreground="White" Content="Kırmızı"/>
-                <ComboBoxItem Tag="Orange" Background="Orange" Foreground="Black" Content="Turuncu"/>
-                <ComboBoxItem Tag="Yellow" Background="Yellow" Foreground="Black" Content="Sarı"/>
-                <ComboBoxItem Tag="Aqua" Background="Aqua" Foreground="Black" Content="Sarı"/>
-                <ComboBoxItem Tag="White" Background="White" Foreground="White" Content="Beyaz"/>
-                <ComboBoxItem Tag="Pink" Background="Pink" Foreground="Black" Content="Pembe"/>
-            </ComboBox>
+                <!-- Yılan Rengi -->
+                <!-- Yılan Baş Rengi -->
+                <TextBlock Text="Snake Head Color:" Foreground="White" Margin="0,10,0,2"/>
+                <ComboBox x:Name="HeadColorCombo" SelectedIndex="3" Margin="0,0,0,10">
+                    <ComboBoxItem Tag="Red" Background="Red" Foreground="White" Content="Red"/>
+                    <ComboBoxItem Tag="Orange" Background="Orange" Foreground="Black" Content="Orange"/>
+                    <ComboBoxItem Tag="Yellow" Background="Yellow" Foreground="Black" Content="Yellow"/>
+                    <ComboBoxItem Tag="Aqua" Background="Aqua" Foreground="Black" Content="Aqua"/>
+                    <ComboBoxItem Tag="White" Background="White" Foreground="Black" Content="White"/>
+                    <ComboBoxItem Tag="Pink" Background="Pink" Foreground="Black" Content="Pink"/>
+                </ComboBox>
 
-            <!-- Yılan Gövde Rengi -->
-            <TextBlock Text="Snake Body Color:" Foreground="White" Margin="0,10,0,2"/>
-            <ComboBox x:Name="BodyColorCombo" SelectedIndex="3" Margin="0,0,0,10">
-                <ComboBoxItem Tag="Green" Background="Green" Foreground="White" Content="Yeşil"/>
-                <ComboBoxItem Tag="Blue" Background="Blue" Foreground="White" Content="Mavi"/>
-                <ComboBoxItem Tag="Purple" Background="Purple" Foreground="White" Content="Mor"/>
-                <ComboBoxItem Tag="White" Background="White" Foreground="White" Content="Beyaz"/>
-                <ComboBoxItem Tag="Brown" Background="Brown" Foreground="White" Content="Kahverengi"/>
-            </ComboBox>
-            <!-- Board sınırı kaldırma -->
-            <CheckBox x:Name="NoWalls" Content="Board walls on" IsChecked="False" 
+                <!-- Yılan Gövde Rengi -->
+                <TextBlock Text="Snake Body Color:" Foreground="White" Margin="0,10,0,2"/>
+                <ComboBox x:Name="BodyColorCombo" SelectedIndex="3" Margin="0,0,0,10">
+                    <ComboBoxItem Tag="Green" Background="Green" Foreground="White" Content="Green"/>
+                    <ComboBoxItem Tag="Blue" Background="Blue" Foreground="White" Content="Blue"/>
+                    <ComboBoxItem Tag="Purple" Background="Purple" Foreground="White" Content="Purple"/>
+                    <ComboBoxItem Tag="White" Background="White" Foreground="White" Content="White"/>
+                    <ComboBoxItem Tag="Brown" Background="Brown" Foreground="White" Content="Brown"/>
+                </ComboBox>
+                <!-- Board sınırı kaldırma -->
+                <CheckBox x:Name="NoWalls" Content="Board walls on" IsChecked="False" 
                 Foreground="White" Margin="0,0,0,20"/>
-            <!-- Ses Efektleri -->
-            <CheckBox x:Name="SoundCheck" Content="Sound effects on" IsChecked="True" 
+                <!-- Ses Efektleri -->
+                <CheckBox x:Name="MusicCheck" Content="Background music on" IsChecked="True" 
+                Foreground="White" Margin="0,0,0,20"/>
+                <CheckBox x:Name="SoundCheck" Content="Sound effects on" IsChecked="True" 
                   Foreground="White" Margin="0,0,0,20"/>
 
-            <!-- Butonlar yan yana -->
-            <Grid Margin="0,20,0,0" Width="Auto">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+                <!-- Butonlar yan yana -->
+                <Grid Margin="0,20,0,0" Width="Auto">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
 
-                <!-- Sol buton -->
-                <Button Grid.Column="0" Content="Return Menu" Width="100" Height="40"
+                    <!-- Sol buton -->
+                    <Button Grid.Column="0" Content="Return Menu" Width="100" Height="40"
                 Background="Khaki" Foreground="White" FontWeight="Bold"
                 HorizontalAlignment="Left"
                 Click="BackToMenu_Click"/>
 
-                <!-- Sağ buton -->
-                <Button Grid.Column="1" Content="Save" Width="100" Height="40"
+                    <!-- Sağ buton -->
+                    <Button Grid.Column="1" Content="Save" Width="100" Height="40"
                 Background="#FF4CAF50" Foreground="White" FontWeight="Bold"
                 HorizontalAlignment="Right"
                 Click="SaveSettings_Click"/>
-            </Grid>
-        </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
         <!-- Oyun Canvas -->
         <Canvas x:Name="GameBoard" Background="Black" Visibility="Collapsed"/>
         <TextBlock x:Name="PauseText"
