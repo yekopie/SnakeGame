@@ -1,5 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
+	<PropertyGroup>
+		<AssemblyName>SnakeGame.WpfUI</AssemblyName>
+		<RootNamespace>SnakeGame.WpfUI</RootNamespace>
+	</PropertyGroup>
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>

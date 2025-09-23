@@ -1,6 +1,6 @@
-﻿using SnakeGame.Presentation.Constants;
-using SnakeGame.Presentation.Helpers;
-using SnakeGame.Presentation.Models;
+﻿using SnakeGame.WpfUI.Constants;
+using SnakeGame.WpfUI.Helpers;
+using SnakeGame.WpfUI.Models;
 public class GameEngine
 {
     private readonly Board _board;
@@ -34,15 +34,28 @@ public class GameEngine
         _currentDirection = _queuedDirection;
         var newX = Snake.Head.X + _currentDirection.DX;
         var newY = Snake.Head.Y + _currentDirection.DY;
-
-        if (!_board.IsInsideBoard(newX, newY) || Snake.IsCollidingWithItself())
+        if(SettingsManager.Settings.NoWalls)
+        {
+            newX = (newX + _board.Width) % _board.Width;
+            newY = (newY + _board.Height) % _board.Height;
+        }
+        else
+        {
+            if (!_board.IsInsideBoard(newX, newY))
+            {
+                if (SettingsManager.Settings.EnableSoundEffects)
+                    AudioManager.PlayGameOver();
+                IsGameOver = true;
+                return;
+            }
+        }
+        if (Snake.IsCollidingWithItself())
         {
             if (SettingsManager.Settings.EnableSoundEffects)
                 AudioManager.PlayGameOver();
             IsGameOver = true;
             return;
         }
-
         Snake.AddHead(newX, newY);
 
         if (Snake.Head.X == Food.X && Snake.Head.Y == Food.Y)

@@ -1,6 +1,6 @@
-﻿using SnakeGame.Presentation.Constants;
-using SnakeGame.Presentation.Helpers;
-using SnakeGame.Presentation.Models;
+﻿using SnakeGame.WpfUI.Constants;
+using SnakeGame.WpfUI.Helpers;
+using SnakeGame.WpfUI.Models;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -13,7 +13,6 @@ namespace SnakeGame.Presentation
         private WpfRenderer _renderer;
         private GameSettings _gameSettings = SettingsManager.Settings;
         private bool _isPaused = true;
-        private Key? _lastKeyPressed;
         private DateTime _lastUpdateTime = DateTime.Now;
         private TimeSpan _snakeSpeed;
 
@@ -39,7 +38,6 @@ namespace SnakeGame.Presentation
             if (!_engine.IsGameOver)
                 return;
 
-            _lastKeyPressed = null;
             _lastUpdateTime = DateTime.Now;
             _isPaused = false;
             _engine.Restart();
@@ -104,11 +102,13 @@ namespace SnakeGame.Presentation
                 ?? "white");
             var snakeSpeed = (int)SpeedSlider.Value;
             var soundOn = SoundCheck.IsChecked ?? false;
+            var noWalls = NoWalls.IsChecked ?? false;
             _gameSettings.EnableSoundEffects = soundOn;
             _gameSettings.GridSize = (gridSize[0], gridSize[1]);
             _gameSettings.SnakeBodyColor = selectedSnakeBodyColor ?? default!;
             _gameSettings.SnakeHeadColor = selectedSnakeHeadColor ?? default!;
             _gameSettings.SnakeSpeed = 200 - snakeSpeed;
+            _gameSettings.NoWalls = noWalls;
             _snakeSpeed = TimeSpan.FromMilliseconds(_gameSettings.SnakeSpeed);
             SettingsManager.SaveSettings(_gameSettings);
             _renderer.UpdateGrid();
@@ -151,8 +151,6 @@ namespace SnakeGame.Presentation
                 return;
             }
 
-            if (e.Key == _lastKeyPressed)
-                return;
 
             switch (e.Key)
             {
@@ -162,7 +160,6 @@ namespace SnakeGame.Presentation
                 case Key.Right: _engine.ChangeDirection(Direction.Right); break;
             }
 
-            _lastKeyPressed = e.Key;
         }
 
     }

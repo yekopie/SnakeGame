@@ -87,7 +87,9 @@
                 <ComboBoxItem Tag="White" Background="White" Foreground="White" Content="Beyaz"/>
                 <ComboBoxItem Tag="Brown" Background="Brown" Foreground="White" Content="Kahverengi"/>
             </ComboBox>
-
+            <!-- Board sınırı kaldırma -->
+            <CheckBox x:Name="NoWalls" Content="Board walls on" IsChecked="False" 
+                Foreground="White" Margin="0,0,0,20"/>
             <!-- Ses Efektleri -->
             <CheckBox x:Name="SoundCheck" Content="Sound effects on" IsChecked="True" 
                   Foreground="White" Margin="0,0,0,20"/>

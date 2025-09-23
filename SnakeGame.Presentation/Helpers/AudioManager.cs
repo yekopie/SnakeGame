@@ -1,7 +1,7 @@
 ﻿using System.Media;
 using System.Windows.Media;
 
-namespace SnakeGame.Presentation.Helpers;
+namespace SnakeGame.WpfUI.Helpers;
 
 public static class AudioManager
 {

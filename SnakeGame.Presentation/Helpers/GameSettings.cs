@@ -1,6 +1,6 @@
 ﻿using System.Windows.Media;
 
-namespace SnakeGame.Presentation.Helpers
+namespace SnakeGame.WpfUI.Helpers
 {
     public class GameSettings
     {
@@ -10,6 +10,7 @@ namespace SnakeGame.Presentation.Helpers
         public (int width, int height) GridSize { get; set; } = (25, 25);
         public Brush SnakeBodyColor { get; set; } = Brushes.White;
         public Brush SnakeHeadColor { get; set; } = Brushes.Aqua;
+        public bool NoWalls { get; set; } = false;
     }
 
 

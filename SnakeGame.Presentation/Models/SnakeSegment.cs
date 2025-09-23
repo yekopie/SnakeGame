@@ -1,4 +1,4 @@
-﻿namespace SnakeGame.Presentation.Models;
+﻿namespace SnakeGame.WpfUI.Models;
 
 public class SnakeSegment(int x, int y)
 {
