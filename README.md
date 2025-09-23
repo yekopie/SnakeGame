@@ -26,14 +26,14 @@ Minimalist and clean interface with quick access to gameplay and settings.
 ### ⚙️ Game Settings  
 Fully customizable gameplay parameters for speed, board size, colors, and audio.
 
-![Game Settings](attachments/YekopieSnake_Menu-Settings.png)
+![Game Settings](Attachments/YekopieSnake_Menu-Settings.png)
 
 ---
 
 ### ⏸️ Paused Screen  
 Clear visual feedback during gameplay interruptions.
 
-![Paused Screen](attachments/YekopieSnake_Running.png)
+![Paused Screen](Attachments/YekopieSnake_Running.png)
 
 ---
 
