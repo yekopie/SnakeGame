@@ -86,7 +86,7 @@
                     <ComboBoxItem Tag="Green" Background="Green" Foreground="White" Content="Green"/>
                     <ComboBoxItem Tag="Blue" Background="Blue" Foreground="White" Content="Blue"/>
                     <ComboBoxItem Tag="Purple" Background="Purple" Foreground="White" Content="Purple"/>
-                    <ComboBoxItem Tag="White" Background="White" Foreground="White" Content="White"/>
+                    <ComboBoxItem Tag="White" Background="White" Foreground="Black" Content="White"/>
                     <ComboBoxItem Tag="Brown" Background="Brown" Foreground="White" Content="Brown"/>
                 </ComboBox>
                 <!-- Board sınırı kaldırma -->
